@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-gold-50: #fdfbf7;
+  --color-gold-100: #fbf7ef;
+  --color-gold-200: #f7efdf;
+  --color-gold-300: #e5d5b7;
+  --color-gold-400: #d4c19d;
+  --color-gold-500: #c5a059;
+  --color-gold-600: #a68342;
+  --color-gold-700: #87672f;
+  --color-gold-800: #684b1d;
+  --color-gold-900: #4a320d;
+
+  --color-luxury-black: #050505;
+  --color-luxury-dark: #0a0a0a;
+  --color-luxury-gray: #1a1a1a;
+  
+  --color-gucci-green: #006633;
+  --color-gucci-red: #cc0000;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-zinc-900 antialiased selection:bg-gold-500/30 selection:text-gold-900;
+  }
+}
+
+@layer utilities {
+  .text-display {
+    @apply font-serif leading-[0.85] tracking-[-0.04em] uppercase;
+  }
+  
+  .text-micro {
+    @apply font-sans text-[10px] font-bold uppercase tracking-[0.2em];
+  }
+
+  .glass {
+    @apply bg-white/80 backdrop-blur-xl border border-white/20;
+  }
+
+  .glass-dark {
+    @apply bg-luxury-black/80 backdrop-blur-xl border border-white/10;
+  }
+
+  .border-luxury {
+    @apply border-white/5;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-zinc-800 rounded-full hover:bg-gold-500/50 transition-colors;
+}
+
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  @apply fixed top-0 left-0 w-8 h-8 border border-gold-500 rounded-full pointer-events-none z-[9999] transition-transform duration-300 ease-out;
+}
+
+.custom-cursor-dot {
+  @apply fixed top-0 left-0 w-1 h-1 bg-gold-500 rounded-full pointer-events-none z-[9999] transition-transform duration-100 ease-out;
+}
